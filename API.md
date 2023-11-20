@@ -8,10 +8,9 @@
 | /member/login   | POST   | 로그인         |
 | /member/reissue | GET    | 토큰 재발급    |
 | /member/logout  | POST   | 로그아웃       |
+| /member/me      | GET    | 내 정보 조회   |
+| /member/me      | PUT    | 내 정보 수정   |
 | /member/info    | GET    | 개인 정보 조회 |
-| /member/info    | PUT    | 개인 정보 수정 |
-
-
 
 ## 주문
 
@@ -50,6 +49,24 @@
 
 
 
+# 공통 응답 형식
+
+| 필드명 | 타입   | 설명      |
+| ------ | ------ | --------- |
+| int    | resCd  | 코드      |
+| String | resMsg | 메시지    |
+| Object | data   | 응답 결과 |
+
+### 예시
+
+```json
+{
+    "resCd" : 200,
+    "resMsg" : "SUCCESS",
+    "data" : {}
+}
+```
+
 
 
 
@@ -66,6 +83,8 @@ POST /member/sign-up
 
 #### request
 
+Param
+
 | 필드명      | 타입   | 설명       |
 | ----------- | ------ | ---------- |
 | email       | String | 이메일     |
@@ -76,10 +95,11 @@ POST /member/sign-up
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -91,6 +111,8 @@ POST /member/login
 
 #### request
 
+Param
+
 | 필드명   | 타입   | 설명     |
 | -------- | ------ | -------- |
 | email    | String | 이메일   |
@@ -98,10 +120,12 @@ POST /member/login
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명        | 타입   | 설명          |
+| ------------- | ------ | ------------- |
+| Access Token  | String | Access Token  |
+| Refresh Token | String | Refresh Token |
 
 
 
@@ -113,17 +137,19 @@ GET /member/reissue
 
 #### request
 
-| 필드명   | 타입   | 설명     |
-| -------- | ------ | -------- |
-| email    | String | 이메일   |
-| password | String | 비밀번호 |
+Header
+
+| 필드명        | 타입   | 설명          |
+| ------------- | ------ | ------------- |
+| Refresh-Token | String | Refresh Token |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -135,16 +161,72 @@ POST /member/logout
 
 #### request
 
+Header
+
+| 필드명        | 타입   | 설명         |
+| ------------- | ------ | ------------ |
+| Authorization | String | Access Token |
+
+#### response
+
+data
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
+
+
+### 내 정보 조회
+
+```
+GET /member/me
+```
+
+#### request
+
+Header
+
+| 필드명        | 타입   | 설명         |
+| ------------- | ------ | ------------ |
+| Authorization | String | Access Token |
+
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명      | 타입   | 설명       |
+| ----------- | ------ | ---------- |
+| email       | String | 이메일     |
+| nickname    | String | 닉네임     |
+| phoneNumber | String | 핸드폰번호 |
+| roleId      | int    | 권한ID     |
+
+
+
+### 내 정보 수정
+
+```
+PUT /member/me
+```
+
+#### request
+
+Param
+
+| 필드명      | 타입   | 설명       |
+| ----------- | ------ | ---------- |
+| nickname    | String | 닉네임     |
+| phoneNumber | String | 핸드폰번호 |
+| roleId      | int    | 권한ID     |
+
+#### response
+
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -156,11 +238,15 @@ GET /member/info
 
 #### request
 
+Param
+
 | 필드명 | 타입   | 설명   |
 | ------ | ------ | ------ |
 | email  | String | 이메일 |
 
 #### response
+
+data
 
 | 필드명      | 타입   | 설명       |
 | ----------- | ------ | ---------- |
@@ -168,29 +254,6 @@ GET /member/info
 | nickname    | String | 닉네임     |
 | phoneNumber | String | 핸드폰번호 |
 | roleId      | int    | 권한ID     |
-
-
-
-### 개인 정보 수정
-
-```
-PUT /member/info
-```
-
-#### request
-
-| 필드명      | 타입   | 설명       |
-| ----------- | ------ | ---------- |
-| nickname    | String | 닉네임     |
-| phoneNumber | String | 핸드폰번호 |
-| roleId      | int    | 권한ID     |
-
-#### response
-
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
 
 
 
@@ -206,18 +269,21 @@ POST /order/guest
 
 #### request
 
-| 필드명      | 타입   | 설명       |
-| ----------- | ------ | ---------- |
-| nickname    | String | 닉네임     |
-| phoneNumber | String | 핸드폰번호 |
-| roleId      | int    | 권한ID     |
+Param
+
+| 필드명      | 타입                          | 설명           |
+| ----------- | ----------------------------- | -------------- |
+| phoneNumber | String                        | 핸드폰번호     |
+| address     | String                        | 주소           |
+| orderItems  | Object List(itemId, quantity) | 주문상품리스트 |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명  | 타입   | 설명          |
+| ------- | ------ | ------------- |
+| orderId | String | 주문번호(rid) |
 
 
 
@@ -229,16 +295,18 @@ GET /order/guest
 
 #### request
 
+Param
+
 | 필드명      | 타입   | 설명       |
 | ----------- | ------ | ---------- |
 | phoneNumber | String | 핸드폰번호 |
 
 #### response
 
+data
+
 | 필드명      | 타입                                       | 설명               |
 | ----------- | ------------------------------------------ | ------------------ |
-| resultCd    | int                                        | 결과 코드          |
-| resultMsg   | String                                     | 결과 메시지        |
 | orderId     | String                                     | 주문 번호          |
 | address     | String                                     | 배송지 정보        |
 | orderStatus | Int                                        | 주문 상태          |
@@ -254,19 +322,21 @@ POST /order/member
 
 #### request
 
-| 필드명      | 타입                                       | 설명               |
-| ----------- | ------------------------------------------ | ------------------ |
-| orderItems  | Object List <br />(item id, item quantity) | 주문한 상품 리스트 |
-| address     | String                                     | 배송주소           |
-| phoneNumber | String                                     | 휴대폰번호         |
+Param
+
+| 필드명      | 타입                                 | 설명               |
+| ----------- | ------------------------------------ | ------------------ |
+| orderItems  | Object List <br />(itemId, quantity) | 주문한 상품 리스트 |
+| address     | String                               | 배송주소           |
+| phoneNumber | String                               | 휴대폰번호         |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
-| orderId   | String | 주문번호    |
+data
+
+| 필드명  | 타입   | 설명     |
+| ------- | ------ | -------- |
+| orderId | String | 주문번호 |
 
 
 
@@ -278,16 +348,18 @@ GET /order/member
 
 #### request
 
+Param
+
 | 필드명  | 타입   | 설명     |
 | ------- | ------ | -------- |
 | orderId | String | 주문번호 |
 
 #### response
 
+data
+
 | 필드명      | 타입                                       | 설명               |
 | ----------- | ------------------------------------------ | ------------------ |
-| resultCd    | int                                        | 결과 코드          |
-| resultMsg   | String                                     | 결과 메시지        |
 | orderId     | String                                     | 주문 번호          |
 | address     | String                                     | 배송지 정보        |
 | orderStatus | Int                                        | 주문 상태          |
@@ -303,16 +375,19 @@ POST /order/point
 
 #### request
 
-| 필드명  | 타입   | 설명   |
-| ------- | ------ | ------ |
-| orderId | String | 주문ID |
+Param
+
+| 필드명  | 타입   | 설명      |
+| ------- | ------ | --------- |
+| orderId | String | 주문 번호 |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -326,11 +401,15 @@ GET /item?keyword=키워드&category=카테고리ID&order=정렬기준
 
 #### request
 
+Param
+
 | 필드명     | 타입 | 설명       |
 | ---------- | ---- | ---------- |
 | categoryId | int  | 카테고리ID |
 
 #### response
+
+data
 
 | 필드명    | 타입           | 설명                       |
 | --------- | -------------- | -------------------------- |
@@ -350,11 +429,15 @@ GET /item/{item_rid}
 
 #### request
 
+Param
+
 | 필드명 | 타입   | 설명                       |
 | ------ | ------ | -------------------------- |
 | rid    | String | 리소스 ID(URL 공개되는 id) |
 
 #### response
+
+data
 
 | 필드명     | 타입                                                    | 설명                       |
 | ---------- | ------------------------------------------------------- | -------------------------- |
@@ -381,19 +464,25 @@ GET /item/{item_rid}/review
 
 #### request
 
+Param
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
 #### response
 
-| 필드명    | 타입      | 설명      |
-| --------- | --------- | --------- |
-| title     | String    | 제목      |
-| content   | String    | 내용      |
-| imageUrl  | String    | 이미지URL |
-| star      | int       | 별점      |
-| createdAt | timestamp | 생성일자  |
+data
+
+| 필드명    | 타입           | 설명       |
+| --------- | -------------- | ---------- |
+| title     | String         | 제목       |
+| content   | String         | 내용       |
+| imageUrl  | String         | 이미지URL  |
+| star      | int            | 별점       |
+| createdAt | timestamp      | 생성일자   |
+| updatedAt | timestamp      | 수정일자   |
+| member    | Object(Member) | 작성자정보 |
 
 
 
@@ -405,6 +494,8 @@ POST /item/{item_rid}/review
 
 #### request
 
+Param
+
 | 필드명   | 타입   | 설명      |
 | -------- | ------ | --------- |
 | title    | String | 제목      |
@@ -414,10 +505,11 @@ POST /item/{item_rid}/review
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -429,6 +521,8 @@ PUT /item/{item_rid}/review/{review_id}
 
 #### request
 
+Param
+
 | 필드명   | 타입   | 설명      |
 | -------- | ------ | --------- |
 | title    | String | 제목      |
@@ -438,10 +532,11 @@ PUT /item/{item_rid}/review/{review_id}
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -453,16 +548,19 @@ DELETE /item/{item_rid}/review/{review_id}
 
 #### request
 
+Param
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -474,17 +572,19 @@ GET /item/{item_rid}/qna
 
 #### request
 
+Param
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
 #### response
 
-| 필드명    | 타입                              | 설명        |
-| --------- | --------------------------------- | ----------- |
-| resultCd  | int                               | 결과 코드   |
-| resultMsg | String                            | 결과 메시지 |
-| qnaList   | QnA List(title, createdAt,qna_id) | 문의 목록   |
+data
+
+| 필드명  | 타입                              | 설명      |
+| ------- | --------------------------------- | --------- |
+| qnaList | QnA List(title, createdAt,qna_id) | 문의 목록 |
 
 
 
@@ -496,6 +596,8 @@ POST /item/{item_rid}/qna
 
 #### request
 
+Param
+
 | 필드명  | 타입   | 설명 |
 | ------- | ------ | ---- |
 | title   | String | 제목 |
@@ -503,10 +605,11 @@ POST /item/{item_rid}/qna
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -518,20 +621,22 @@ GET /item/{item_rid}/qna/{qna_id}
 
 #### request
 
+Param
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
-| title     | String | 제목        |
-| content   | String | 내용        |
-| createdAt | Date   | 생성일자    |
-| updatedAt | Date   | 수정일자    |
+data
+
+| 필드명    | 타입   | 설명     |
+| --------- | ------ | -------- |
+| title     | String | 제목     |
+| content   | String | 내용     |
+| createdAt | Date   | 생성일자 |
+| updatedAt | Date   | 수정일자 |
 
 
 
@@ -543,6 +648,8 @@ PUT /item/{item_rid}/qna/{qna_id}
 
 #### request
 
+Param
+
 | 필드명  | 타입   | 설명 |
 | ------- | ------ | ---- |
 | title   | String | 제목 |
@@ -550,10 +657,11 @@ PUT /item/{item_rid}/qna/{qna_id}
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -565,16 +673,19 @@ DELETE /item/{item_rid}/qna/{qna_id}
 
 #### request
 
+Param
+
 | 필드명 | 타입 | 설명 |
 | ------ | ---- | ---- |
 |        |      |      |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 
 
 
@@ -588,14 +699,17 @@ POST /coupon/issue
 
 #### request
 
+Param
+
 | 필드명   | 타입 | 설명   |
 | -------- | ---- | ------ |
 | couponId | int  | 쿠폰ID |
 
 #### response
 
-| 필드명    | 타입   | 설명        |
-| --------- | ------ | ----------- |
-| resultCd  | int    | 결과 코드   |
-| resultMsg | String | 결과 메시지 |
+data
+
+| 필드명 | 타입 | 설명 |
+| ------ | ---- | ---- |
+|        |      |      |
 

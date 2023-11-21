@@ -54,7 +54,6 @@
 | 필드명 | 타입   | 설명      |
 | ------ | ------ | --------- |
 | int    | resCd  | 코드      |
-| String | resMsg | 메시지    |
 | Object | data   | 응답 결과 |
 
 ### 예시
@@ -62,7 +61,6 @@
 ```json
 {
     "resCd" : 200,
-    "resMsg" : "SUCCESS",
     "data" : {}
 }
 ```
